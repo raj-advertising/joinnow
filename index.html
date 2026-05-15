@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Visionary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0b10;
+  font-family: 'DM Sans', sans-serif;
+  color: #f0f0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 15%, rgba(162,89,255,.22) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(67,232,255,.16) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 65% 20%, rgba(255,107,107,.12) 0%, transparent 50%);
+}
+
+.box {
+  position: relative; z-index: 1;
+  width: min(480px, 92vw);
+  padding: 2px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #a259ff 0%, #ff6b6b 50%, #43e8ff 100%);
+  box-shadow: 0 0 70px rgba(162,89,255,.3), 0 0 40px rgba(67,232,255,.15);
+  animation: pop .7s cubic-bezier(.22,1,.36,1) both;
+}
+
+.inner {
+  background: #0f0f17;
+  border-radius: 26px;
+  padding: 32px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(162,89,255,.12);
+  border: 1px solid rgba(162,89,255,.3);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #c49eff;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #a259ff;
+  box-shadow: 0 0 7px #a259ff;
+  animation: blink 2s infinite;
+}
+
+.icons { display: flex; gap: 10px; }
+.ico {
+  width: 44px; height: 44px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.i1 { background: linear-gradient(135deg,#a259ff,#7a2ff5); }
+.i2 { background: linear-gradient(135deg,#ff6b6b,#e03030); }
+.i3 { background: linear-gradient(135deg,#43e8ff,#0bb8d9); }
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 5.5vw, 2.4rem);
+  text-align: center;
+  line-height: 1.1;
+}
+.grad {
+  background: linear-gradient(135deg, #a259ff 0%, #ff6b6b 50%, #43e8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+p.desc {
+  font-size: .88rem;
+  font-weight: 300;
+  color: #7777aa;
+  text-align: center;
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+.stats {
+  display: flex;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.stat {
+  flex: 1; padding: 11px 8px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.stat:last-child { border-right: none; }
+.sn {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+  background: linear-gradient(135deg,#a259ff,#43e8ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.sl { font-size: .67rem; color: #555577; letter-spacing: .07em; text-transform: uppercase; margin-top: 2px; }
+
+.tg {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #29b6f6, #0277bd);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  box-shadow: 0 6px 28px rgba(41,182,246,.4);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+  position: relative; overflow: hidden;
+}
+.tg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.18), transparent);
+  opacity: 0; transition: opacity .2s;
+}
+.tg:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(41,182,246,.55); filter: brightness(1.07); }
+.tg:hover::after { opacity: 1; }
+.tg:active { transform: translateY(0); }
+.tg svg { width: 21px; height: 21px; flex-shrink: 0; }
+
+.foot { font-size: .7rem; color: #333355; letter-spacing: .05em; }
+.foot span {
+  background: linear-gradient(135deg,#a259ff,#43e8ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.92) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .3; }
+}
+
+
+  </style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="box">
+  <div class="inner">
+
+<div class="badge"><span class="dot"></span> Now live on Telegram</div>
+
+<div class="icons">
+  <div class="ico i1">🚀</div>
+  <div class="ico i2">🔥</div>
+  <div class="ico i3">💎</div>
+</div>
+
+<h1>Welcome to<br><span class="grad">Team Visionary</span></h1>
+
+<p class="desc">A community of forward-thinkers, builders &amp; dreamers — pushing boundaries together.</p>
+
+<div class="stats">
+  <div class="stat"><div class="sn">100+</div><div class="sl">Members</div></div>
+  <div class="stat"><div class="sn">Daily</div><div class="sl">Updates</div></div>
+  <div class="stat"><div class="sn">Free</div><div class="sl">To Join</div></div>
+</div>
+
+<a class="tg" href="https://t.me/+ZnsG3qAnoW03YjJl" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.77-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.26l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.864.848z" fill="white"/>
+  </svg>
+  Join on Telegram
+</a>
+
+<div class="foot">Crafted with ❤️ by <span>Team Visionary</span> · © 2026</div>
+
+
+  </div>
+</div>
+</body>
+</html>
